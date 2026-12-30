@@ -10,6 +10,7 @@ from tapaal.signatures import verify_signature
 from tapaal.signatures.generic import HmacSha256Verifier
 from tapaal.signatures.github import GitHubVerifier
 from tapaal.signatures.stripe import StripeVerifier
+from tapaal.signatures.razorpay import RazorpayVerifier
 from tapaal.signatures.shopify import ShopifyVerifier
 
 pytestmark = pytest.mark.unit
@@ -129,6 +130,98 @@ class TestGenericHmac:
 
     def test_missing(self) -> None:
         assert self.verifier.verify(secret=SECRET, headers={}, body=BODY) == SignatureStatus.MISSING
+
+
+class TestRazorpay:
+    verifier = RazorpayVerifier()
+
+    def test_valid(self) -> None:
+        headers = {"x-razorpay-signature": sign(BODY)}
+
+        assert (
+            self.verifier.verify(secret=SECRET, headers=headers, body=BODY)
+            == SignatureStatus.VALID
+        )
+
+    def test_valid_with_uppercase_hex_signature(self) -> None:
+        headers = {"x-razorpay-signature": sign(BODY).upper()}
+
+        assert (
+            self.verifier.verify(secret=SECRET, headers=headers, body=BODY)
+            == SignatureStatus.VALID
+        )
+
+    def test_wrong_secret(self) -> None:
+        headers = {"x-razorpay-signature": sign(BODY, "wrong-secret")}
+
+        assert (
+            self.verifier.verify(secret=SECRET, headers=headers, body=BODY)
+            == SignatureStatus.INVALID
+        )
+
+    def test_tampered_body(self) -> None:
+        headers = {"x-razorpay-signature": sign(BODY)}
+
+        assert (
+            self.verifier.verify(secret=SECRET, headers=headers, body=b'{"hello":"tampered"}')
+            == SignatureStatus.INVALID
+        )
+
+    def test_missing_header(self) -> None:
+        assert (
+            self.verifier.verify(secret=SECRET, headers={}, body=BODY)
+            == SignatureStatus.MISSING
+        )
+
+    @pytest.mark.parametrize(
+        "signature",
+        [
+            "invalid",
+            "a" * 63,
+            "a" * 65,
+            "g" * 64,
+            " " * 64,
+            "sha256=" + sign(BODY),
+        ],
+    )
+    def test_malformed_signature(self, signature: str) -> None:
+        headers = {"x-razorpay-signature": signature}
+
+        assert (
+            self.verifier.verify(secret=SECRET, headers=headers, body=BODY)
+            == SignatureStatus.INVALID
+        )
+
+    def test_official_razorpay_webhook_test_vector(self) -> None:
+        # Official example from the Razorpay Go SDK documentation:
+        # https://github.com/razorpay/razorpay-go/blob/master/documents/paymentVerification.md
+
+        body = (
+            b'{"entity":"event","account_id":"acc_HVFD0PFnHPAzKj",'
+            b'"event":"payment.authorized","contains":["payment"],'
+            b'"payload":{"payment":{"entity":{"id":"pay_JUEM4c0pSLpFEW",'
+            b'"entity":"payment","amount":12300,"currency":"INR",'
+            b'"status":"authorized","order_id":"order_JUELuT6cFaHkvd",'
+            b'"invoice_id":null,"international":false,"method":"netbanking",'
+            b'"amount_refunded":0,"refund_status":null,"captured":false,'
+            b'"description":"#JUELZ1z1EC0pwi","card_id":null,"bank":"SBIN",'
+            b'"wallet":null,"vpa":null,"email":"gaurav.kumar@example.com",'
+            b'"contact":"+919999999999","notes":[],"fee":null,"tax":null,'
+            b'"error_code":null,"error_description":null,"error_source":null,'
+            b'"error_step":null,"error_reason":null,'
+            b'"acquirer_data":{"bank_transaction_id":"6416615"},'
+            b'"created_at":1652339804}}},"created_at":1652339806}'
+        )
+
+        headers = {
+            "x-razorpay-signature":
+                "56df260ab4647b07b729b0b48d2a95b71de42f109884949e5ec387a2bb8b6919"
+        }
+
+        assert (
+            self.verifier.verify(secret="123456", headers=headers, body=body)
+            == SignatureStatus.VALID
+        )
 
 
 class TestShopify:
