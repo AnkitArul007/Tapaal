@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability (private)
+    url: https://github.com/tapaal-dev/tapaal/security/advisories/new
+    about: Never file public issues for security bugs — report them privately here.
+  - name: Questions & architecture discussions
+    url: https://github.com/tapaal-dev/tapaal/discussions
+    about: Ask questions, share ideas, and discuss roadmap items.

@@ -1,0 +1,31 @@
+# Default owners by area — keep in sync with MAINTAINERS.md.
+# Replace placeholder @*-github-handle usernames before enabling branch-protection CODEOWNERS checks (TASK-012).
+
+*                                   @ankit-github-handle
+
+# Core API & ingestion
+/src/tapaal/api/                    @rahul-github-handle
+/src/tapaal/schemas/                @rahul-github-handle
+/src/tapaal/services/               @rahul-github-handle @saket-github-handle
+
+# Security-sensitive paths (require 2 maintainer approvals per GOVERNANCE.md)
+/src/tapaal/core/security.py        @anshu-github-handle @ankit-github-handle
+/src/tapaal/core/crypto.py          @anshu-github-handle @ankit-github-handle
+/src/tapaal/core/ssrf.py            @anshu-github-handle @ankit-github-handle
+/src/tapaal/core/ratelimit.py       @anshu-github-handle @ankit-github-handle
+/src/tapaal/signatures/             @anshu-github-handle @ankit-github-handle
+/SECURITY.md                        @anshu-github-handle @ankit-github-handle
+
+# Database, migrations & DevOps
+/src/tapaal/db/                     @siddharth-github-handle
+/src/tapaal/models/                 @siddharth-github-handle
+/migrations/                        @siddharth-github-handle
+/Dockerfile                         @siddharth-github-handle
+/docker-compose.yml                 @siddharth-github-handle
+/.github/                           @siddharth-github-handle @ankit-github-handle
+
+# Governance & architecture
+/GOVERNANCE.md                      @ankit-github-handle @rahul-github-handle @saket-github-handle @anshu-github-handle @siddharth-github-handle
+/LICENSE                            @ankit-github-handle
+/AGENTS.md                          @ankit-github-handle
+/docs/adr/                          @ankit-github-handle
