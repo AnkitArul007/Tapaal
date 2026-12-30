@@ -20,3 +20,4 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 - Configurable event retention (`TAPAAL_DEFAULT_RETENTION_DAYS`, per-source `retention_days`), bounded batch deletion, `python -m tapaal.cli prune`, and Alembic migration `0005` (`TASK-005`).
 - Per-source token-bucket rate limiting on `/in/{slug}` (`TAPAAL_INGEST_RPS`, `TAPAAL_INGEST_BURST`, per-source overrides, `429` with `Retry-After`) and Alembic migration `0006` (`TASK-006`).
 - Razorpay webhook signature verification using HMAC-SHA256 and the `X-Razorpay-Signature` header.
+- Shopify webhook signature verification using Base64-encoded HMAC-SHA256 and the `X-Shopify-Hmac-Sha256` header.

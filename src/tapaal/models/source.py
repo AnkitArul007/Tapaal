@@ -21,6 +21,7 @@ class SignatureProvider(StrEnum):
     STRIPE = "stripe"
     HMAC_SHA256 = "hmac_sha256"
     RAZORPAY = "razorpay"
+    SHOPIFY = "shopify"
 
 
 class Source(TimestampMixin, Base):
