@@ -21,8 +21,8 @@ Status: ✅ done · 🚧 in progress · 📋 planned. Each item links to a task 
 - ✅ Encrypt signing secrets at rest — TASK-004
 - ✅ Event retention / cleanup — TASK-005
 - ✅ Rate limiting on ingest — TASK-006
-- 📋 Structured JSON logs + request IDs — TASK-009
-- 📋 Docker image on GHCR + PyPI release workflow — TASK-010
+- ✅ Structured JSON logs + request IDs — TASK-009
+- ✅ Docker image on GHCR + PyPI release workflow — TASK-010
 
 ## v0.4 — "Ecosystem"
 

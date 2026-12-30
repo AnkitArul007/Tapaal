@@ -7,8 +7,10 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, status
 from fastapi.responses import JSONResponse
+from starlette.types import ASGIApp
 
 from tapaal import __version__
+from tapaal.api.middleware import RequestIDMiddleware
 from tapaal.api.router import root_router
 from tapaal.core.config import Environment, get_settings
 from tapaal.core.errors import (
@@ -68,11 +70,17 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
             await task
 
 
+class TapaalApp(FastAPI):
+    def build_middleware_stack(self) -> ASGIApp:
+        # Wrap Starlette's ServerErrorMiddleware so even its 500 responses carry the ID.
+        return RequestIDMiddleware(super().build_middleware_stack())
+
+
 def create_app() -> FastAPI:
     settings = get_settings()
-    configure_logging(settings.log_level)
+    configure_logging(settings.log_level, settings.log_format)
 
-    app = FastAPI(
+    app = TapaalApp(
         title="Tapaal",
         summary="Self-hosted webhook inbox and relay.",
         version=__version__,

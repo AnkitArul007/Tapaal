@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 
 async def _main() -> None:
     settings = get_settings()
-    configure_logging(settings.log_level)
+    configure_logging(settings.log_level, settings.log_format)
 
     stop_event = asyncio.Event()
     loop = asyncio.get_running_loop()
