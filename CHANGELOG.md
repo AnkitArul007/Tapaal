@@ -19,3 +19,4 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 - Authenticated Fernet encryption at rest (`EncryptedString`) for `sources.signing_secret` with `TAPAAL_ENCRYPTION_KEYS` multi-key rotation, Alembic migration `0004`, and runtime dependency `cryptography` (Apache-2.0/BSD-3-Clause) (`TASK-004`).
 - Configurable event retention (`TAPAAL_DEFAULT_RETENTION_DAYS`, per-source `retention_days`), bounded batch deletion, `python -m tapaal.cli prune`, and Alembic migration `0005` (`TASK-005`).
 - Per-source token-bucket rate limiting on `/in/{slug}` (`TAPAAL_INGEST_RPS`, `TAPAAL_INGEST_BURST`, per-source overrides, `429` with `Retry-After`) and Alembic migration `0006` (`TASK-006`).
+- Shopify webhook signature verification using Base64-encoded HMAC-SHA256 and the `X-Shopify-Hmac-Sha256` header.

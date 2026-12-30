@@ -24,7 +24,7 @@ calls, the event is often **lost**, and debugging means digging through provider
 Tapaal sits in front of your app and gives every integration a stable URL that:
 
 - ✅ **Never drops a webhook** — every request is stored verbatim (headers, body, query) in PostgreSQL.
-- ✅ **Verifies signatures** — GitHub, Stripe, and generic HMAC-SHA256 out of the box; flag or reject.
+- ✅ **Verifies signatures** — GitHub, Stripe, Razorpay, Shopify, and generic HMAC-SHA256 out of the box; flag or reject.
 - ✅ **Lets you inspect** every event through a REST API.
 - ✅ **Forwards** to one or more destinations with retries and exponential backoff.
 - ✅ **Replays** any past event on demand — perfect after a bug fix.
