@@ -20,6 +20,7 @@ class SignatureProvider(StrEnum):
     GITHUB = "github"
     STRIPE = "stripe"
     HMAC_SHA256 = "hmac_sha256"
+    RAZORPAY = "razorpay"
 
 
 class Source(TimestampMixin, Base):
