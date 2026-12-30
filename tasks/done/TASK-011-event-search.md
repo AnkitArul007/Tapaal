@@ -1,10 +1,10 @@
 ---
 id: TASK-011
 title: Add event search and filtering API
-status: backlog
+status: done
 priority: P2
 area: core-api
-assignee:
+assignee: Anshu
 depends_on: []
 issue:
 created: 2026-12-30
@@ -24,10 +24,10 @@ Let operators filter `/api/v1/events` by signature status, HTTP method, time ran
 
 ## Acceptance criteria
 
-- [ ] Query filters on `GET /api/v1/events`: `signature_status`, `method`, `received_after`, `received_before`
-- [ ] Composite index `(source_id, received_at DESC)` via Alembic migration
-- [ ] Integration tests for each filter and combinations + invalid date range `422`
-- [ ] README API table + CHANGELOG updated
+- [x] Query filters on `GET /api/v1/events`: `signature_status`, `method`, `received_after`, `received_before`, and header key/value
+- [x] Composite index `(source_id, received_at DESC)` via Alembic migration
+- [x] Integration tests for each filter and combinations + invalid date range `422`
+- [x] README API table + CHANGELOG updated
 
 ## Out of scope
 
@@ -36,6 +36,7 @@ Let operators filter `/api/v1/events` by signature status, HTTP method, time ran
 ## Log
 
 - 2026-12-30 — Ankit: created backlog item.
+- 2026-12-30 — Anshu: implemented event filters, composite index, integration coverage, and API docs.
 
 ## Follow-ups
 

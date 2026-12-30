@@ -41,5 +41,5 @@ Never delete task files — history matters.
 | [TASK-008](backlog/TASK-008-cli-listen.md) | `tapaal listen` CLI | P2 | Core API — Rahul | 002 |
 | [TASK-009](backlog/TASK-009-structured-logging.md) | Structured JSON logging + request IDs | P2 | DevOps — Siddharth | — |
 | [TASK-010](backlog/TASK-010-release-automation.md) | Docker image (GHCR) + PyPI release workflow | P1 | DevOps — Siddharth | — |
-| [TASK-011](backlog/TASK-011-event-search.md) | Event search & filtering | P2 | Core API — Rahul | — |
-| [TASK-012](backlog/TASK-012-launch-checklist.md) | Public launch checklist | P0 | Lead — Ankit | — |
+| [TASK-011](done/TASK-011-event-search.md) | Event search & filtering ✅ | P2 | Core API — Rahul | — |
+| [TASK-012](backlog/TASK-012-launch-checklist.md) | Public launch checklist (blocked) | P0 | Lead — Ankit | — |

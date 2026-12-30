@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 ## [Unreleased]
 
 ### Added
+- Event search filters on `/api/v1/events` for source, signature status, HTTP method, receive-time range, and header key/value; composite source/time index (`TASK-011`).
 - Project scaffolding: governance docs, agent guide (`AGENTS.md`), skills, task board, CI.
 - Sources: create, list, get, update, delete via `/api/v1/sources`.
 - Public ingest endpoint `/in/{slug}` storing method, headers, query, body and client IP.
