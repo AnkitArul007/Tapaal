@@ -6,6 +6,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 ## [Unreleased]
 
 ### Added
+- Tag-triggered releases to GHCR (AMD64 and ARM64) and PyPI with generated GitHub Release notes (TASK-010).
+- Manual release checks build and test the Python package and both container platforms without publishing.
+- JSON or text logging with `X-Request-ID` correlation on HTTP responses and logs (TASK-009).
 - Project scaffolding: governance docs, agent guide (`AGENTS.md`), skills, task board, CI.
 - Sources: create, list, get, update, delete via `/api/v1/sources`.
 - Public ingest endpoint `/in/{slug}` storing method, headers, query, body and client IP.

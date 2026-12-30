@@ -83,6 +83,14 @@ erDiagram
     }
 ```
 
+## Request correlation
+
+ASGI middleware wraps the HTTP stack, including error responses. It accepts a single
+`X-Request-ID` matching `[A-Za-z0-9._:-]{1,64}` or generates a UUIDv4. The response
+echoes this ID. A context variable supplies `request_id` during the request and resets
+on exit. Outside requests JSON logs use `null`. Access logs include the method, route
+template and status, omitting raw URLs, request headers and bodies.
+
 ## Request flow: ingest
 
 1. `POST /in/{slug}` — look up an **active** source by slug (404 otherwise).

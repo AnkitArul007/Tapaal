@@ -2,6 +2,7 @@
 
 from enum import StrEnum
 from functools import lru_cache
+from typing import Literal
 
 from cryptography.fernet import MultiFernet
 from pydantic import Field, SecretStr, model_validator
@@ -26,6 +27,9 @@ class Settings(BaseSettings):
 
     env: Environment = Environment.DEVELOPMENT
     log_level: str = "INFO"
+    log_format: Literal["text", "json"] = Field(
+        default_factory=lambda data: "json" if data.get("env") == Environment.PRODUCTION else "text"
+    )
     database_url: str = "postgresql+asyncpg://tapaal:tapaal@localhost:5432/tapaal"
     admin_api_key: SecretStr = Field(min_length=16)
     encryption_keys: SecretStr | None = None

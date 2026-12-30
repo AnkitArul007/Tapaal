@@ -45,6 +45,21 @@ cd tapaal
 docker compose up --build
 ```
 
+To use a published image instead, run the following from the cloned repository in
+Bash. Replace `0.1.0` with a [published release](https://github.com/tapaal-dev/tapaal/releases)
+without the leading `v`. Until the first image is published, use the source build above.
+
+```bash
+docker compose -f docker-compose.yml -f - up --no-build --pull always <<'YAML'
+services:
+  api:
+    image: ghcr.io/tapaal-dev/tapaal:0.1.0
+YAML
+```
+
+Both options use the local development database and example admin key. For production,
+set your own credentials and encryption keys. Images support Linux on AMD64 and ARM64.
+
 API is now at http://localhost:8000 — interactive docs at http://localhost:8000/docs.
 
 ### Try it
@@ -94,6 +109,7 @@ All settings are environment variables (see [`.env.example`](.env.example)):
 | `TAPAAL_WORKER_POLL_SECONDS` | `1.0` | Worker idle poll interval in seconds |
 | `TAPAAL_ENV` | `development` | `production` disables `/docs` |
 | `TAPAAL_LOG_LEVEL` | `INFO` | Python log level |
+| `TAPAAL_LOG_FORMAT` | `json` in production, otherwise `text` | Console log format for API, worker and CLI |
 
 ## API overview
 
