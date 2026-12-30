@@ -10,6 +10,8 @@ from tapaal.signatures.base import SignatureVerifier
 from tapaal.signatures.generic import HmacSha256Verifier
 from tapaal.signatures.github import GitHubVerifier
 from tapaal.signatures.stripe import StripeVerifier
+from tapaal.signatures.razorpay import RazorpayVerifier
+from tapaal.signatures.shopify import ShopifyVerifier
 
 VERIFIERS: dict[SignatureProvider, SignatureVerifier] = {
     SignatureProvider.GITHUB: GitHubVerifier(),
