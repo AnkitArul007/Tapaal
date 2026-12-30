@@ -1,6 +1,7 @@
 import hashlib
 import hmac
 import uuid
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from httpx import AsyncClient
@@ -53,6 +54,83 @@ async def test_list_events_filtered_by_source(
     filtered = (await client.get("/api/v1/events", params={"source_id": str(a.id)})).json()
     assert filtered["total"] == 2
     assert all(e["source_id"] == str(a.id) for e in filtered["items"])
+
+
+async def test_list_events_search_filters(
+    anon_client: AsyncClient, client: AsyncClient, make_source: MakeSource
+) -> None:
+    await make_source(slug="search", signature_provider="github", signing_secret=SECRET)
+    received_after = datetime.now(UTC) - timedelta(minutes=1)
+    await anon_client.post(
+        "/in/search",
+        content=b"valid",
+        headers={"X-Hub-Signature-256": github_sig(b"valid"), "X-Search-Key": "alpha"},
+    )
+    await anon_client.put(
+        "/in/search",
+        content=b"missing",
+        headers={"X-Search-Key": "beta"},
+    )
+    await anon_client.post(
+        "/in/search",
+        content=b"invalid",
+        headers={
+            "X-Hub-Signature-256": github_sig(b"invalid", "wrong"),
+            "X-Search-Key": "gamma",
+        },
+    )
+    received_before = datetime.now(UTC) + timedelta(minutes=1)
+
+    assert (
+        await client.get(
+            "/api/v1/events",
+            params={"signature_status": "invalid"},
+        )
+    ).json()["total"] == 1
+    assert (await client.get("/api/v1/events", params={"method": "put"})).json()["total"] == 1
+    assert (
+        await client.get(
+            "/api/v1/events",
+            params={"received_after": received_after.isoformat()},
+        )
+    ).json()["total"] == 3
+    assert (
+        await client.get(
+            "/api/v1/events",
+            params={"received_before": received_before.isoformat()},
+        )
+    ).json()["total"] == 3
+
+    filtered = await client.get(
+        "/api/v1/events",
+        params={
+            "signature_status": "valid",
+            "method": "post",
+            "received_after": received_after.isoformat(),
+            "received_before": received_before.isoformat(),
+            "header_key": "X-Search-Key",
+            "header_value": "alpha",
+        },
+    )
+    assert filtered.status_code == 200
+    assert filtered.json()["total"] == 1
+
+
+async def test_list_events_rejects_invalid_filters(client: AsyncClient) -> None:
+    reversed_range = await client.get(
+        "/api/v1/events",
+        params={
+            "received_after": "2030-01-01T00:00:00Z",
+            "received_before": "2000-01-01T00:00:00Z",
+        },
+    )
+    assert reversed_range.status_code == 422
+
+    incomplete_header = await client.get(
+        "/api/v1/events",
+        params={"header_key": "x-search-key"},
+    )
+    assert incomplete_header.status_code == 422
 
 
 async def test_valid_github_signature(anon_client: AsyncClient, make_source: MakeSource) -> None:

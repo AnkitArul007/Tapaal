@@ -1,7 +1,7 @@
 ---
 id: TASK-012
 title: Complete public GitHub launch checklist
-status: backlog
+status: blocked
 priority: P0
 area: docs
 assignee: Ankit
@@ -37,3 +37,4 @@ Replace all placeholder handles/emails and configure GitHub repository settings 
 ## Log
 
 - 2026-12-30 — Ankit: created launch checklist.
+- 2026-12-30 — Blocked: remaining checklist items require confirmed maintainer GitHub usernames, contact/legal details, and authorized GitHub organization/repository administration. No identities or legal details were inferred.

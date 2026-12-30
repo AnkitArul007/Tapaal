@@ -105,7 +105,7 @@ All settings are environment variables (see [`.env.example`](.env.example)):
 | `GET, PATCH, DELETE` | `/api/v1/sources/{id}` | API key | Manage a source |
 | `POST, GET` | `/api/v1/sources/{id}/destinations` | API key | Create / list destinations for a source |
 | `GET, PATCH, DELETE` | `/api/v1/destinations/{id}` | API key | Manage a destination |
-| `GET` | `/api/v1/events?source_id=` | API key | List events |
+| `GET` | `/api/v1/events` | API key | List events; optional filters: `source_id`, `signature_status`, `method`, `received_after`, `received_before`, `header_key` + `header_value` |
 | `GET` | `/api/v1/events/{id}` | API key | Full event incl. headers & body |
 | `POST` | `/api/v1/events/{id}/replay` | API key | Replay an event to all active or selected destinations |
 | `GET` | `/api/v1/events/{id}/deliveries` | API key | List delivery attempts for an event |
