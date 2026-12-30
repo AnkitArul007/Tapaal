@@ -35,6 +35,8 @@ Automatically build and publish a multi-arch Docker image to GitHub Container Re
 
 ## Log
 
+- 2026-12-30 — Codex: Added a manual release check without publishing. Verified actionlint, isolated wheel imports, Alembic head 0006, Ruff, mypy and 186 tests locally. AMD64 and ARM64 container checks require a Docker runner.
+
 - 2026-12-30 — Codex: Added stable tag validation, GHCR multi-platform publishing, PyPI OIDC and generated release notes. Verified actionlint, lock and version checks, wheel and sdist contents, Ruff, mypy and 186 tests (89% coverage). Docker unavailable locally. No tag pushed or artifacts published.
 
 - 2026-12-30 — Ankit: created backlog item.

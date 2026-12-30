@@ -3,12 +3,18 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: "Proposed tag (vX.Y.Z) for a build check without publishing"
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -20,10 +26,17 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@v10
       - name: Verify stable tag and package versions
+        env:
+          TAG: ${{ inputs.candidate || github.ref_name }}
         run: |
           uv lock --check
-          uv run --no-project python scripts/check_release.py "$GITHUB_REF_NAME"
+          uv run --no-project python scripts/check_release.py "$TAG"
       - run: uv build
+      - name: Smoke test the installed wheel outside the source tree
+        run: |
+          wheel=("$PWD"/dist/*.whl)
+          cd "$RUNNER_TEMP"
+          uv run --no-project --isolated --python 3.12 --with "${wheel[0]}" python -c 'import tapaal.worker, tapaal.cli'
       - uses: actions/upload-artifact@v7
         with:
           name: distributions
@@ -32,7 +45,35 @@ jobs:
             dist/*.tar.gz
           if-no-files-found: error
 
+  check-image:
+    if: github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        arch: [amd64, arm64]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: docker/setup-qemu-action@v4
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/${{ matrix.arch }}
+          load: true
+          push: false
+          tags: tapaal:check
+      - name: Load the app and migration history as the image user
+        run: |
+          docker run --rm --network none --platform linux/${{ matrix.arch }} tapaal:check \
+            sh -ec 'export TAPAAL_ADMIN_API_KEY="$(cat /proc/sys/kernel/random/uuid)"
+                    python -c "from tapaal.main import app"
+                    alembic heads'
+
   image:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
     needs: build
     runs-on: ubuntu-latest
     permissions:

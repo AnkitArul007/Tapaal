@@ -30,7 +30,11 @@ We use [SemVer](https://semver.org/). On `0.x`, bump **minor** for features/brea
    `## [Unreleased]` above it. Group entries under Added / Changed / Fixed / Security / Removed.
 6. Run the full check: `uv run ruff format --check . && uv run ruff check . && uv run mypy && uv run pytest --cov`.
 7. PR titled `chore(release): vX.Y.Z`, get approval, squash-merge.
-8. Tag and push from updated `main`:
+8. Before tagging, select **Actions → Release → Run workflow** on the merged branch.
+   Enter the proposed tag, including `v`. This checks both versions, builds the sdist
+   and wheel, imports the installed wheel in isolation, and runs the API import and
+   `alembic heads` in AMD64 and ARM64 containers. Manual runs skip all publishing jobs.
+   After both architectures pass, tag and push from updated `main`:
    ```bash
    git checkout main && git pull
    git tag -a vX.Y.Z -m "vX.Y.Z"
